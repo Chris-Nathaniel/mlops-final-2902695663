@@ -10,10 +10,17 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 def load_data():
   df = pd.read_csv("data/ai4i2020.csv")
   df = df.rename(columns={
+<<<<<<< HEAD
         'Air temperature [K]': 'air_temp_k',
         'Process temperature [K]': 'process_temp_k',
         'Rotational speed [rpm]': 'rotational_speed_rpm',
         'Torque [Nm]': 'torque_nm',
+=======
+        'Air temperature [K]': 'air_temp_k', 
+        'Process temperature [K]': 'process_temp_k', 
+        'Rotational speed [rpm]': 'rotational_speed_rpm', 
+        'Torque [Nm]': 'torque_nm', 
+>>>>>>> b2ffd5395e5c94bc51a82f0912015b29f5c591dd
         'Tool wear [min]': 'tool_wear_min'
   })
   x = pd.DataFrame(df, columns=['air_temp_k', 'process_temp_k', 'rotational_speed_rpm', 'torque_nm', 'tool_wear_min'])
@@ -29,8 +36,13 @@ def train_model(X_train, y_train):
   )
   latest_run = sorted(runs, key=lambda r: r.created_at, reverse=True)[0]
   best_config = {k: v for k, v in latest_run.config.items() if not k.startswith("_")}
+<<<<<<< HEAD
   # model = RandomForestClassifier(n_estimators=50, max_depth=2, random_state=42)
   model = RandomForestClassifier(**best_config)
+=======
+  model = RandomForestClassifier(n_estimators=50, max_depth=2, random_state=42)
+  # model = RandomForestClassifier(**best_config)
+>>>>>>> b2ffd5395e5c94bc51a82f0912015b29f5c591dd
   model.fit(X_train, y_train)
   return model
 
