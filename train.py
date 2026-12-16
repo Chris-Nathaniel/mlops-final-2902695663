@@ -29,7 +29,8 @@ def train_model(X_train, y_train):
   )
   latest_run = sorted(runs, key=lambda r: r.created_at, reverse=True)[0]
   best_config = {k: v for k, v in latest_run.config.items() if not k.startswith("_")}
-  model = RandomForestClassifier(**best_config)
+  model = RandomForestClassifier(n_estimators=50, max_depth=2, random_state=42)
+  # model = RandomForestClassifier(**best_config)
   model.fit(X_train, y_train)
   return model
 
