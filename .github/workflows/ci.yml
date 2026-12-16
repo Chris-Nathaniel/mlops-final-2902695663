@@ -9,6 +9,8 @@ on:
 jobs:
   test-and-train:
     runs-on: ubuntu-latest
+    env:
+      WANDB_MODE: offline
     steps:
       - name: Get the code
         uses: actions/checkout@v6
